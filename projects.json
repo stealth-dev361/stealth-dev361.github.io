@@ -1,0 +1,29 @@
+[
+  {
+    "title": "DevKnife",
+    "description": "A fast, private developer toolbox. 14 tools, 100% client-side, zero servers.",
+    "image": "images/devknife.png",
+    "tags": ["Next.js", "TypeScript", "Tailwind"],
+    "link": "https://stealth-dev361.github.io/Dev-Knife/",
+    "repo": "https://github.com/stealth-dev361/Dev-Knife",
+    "featured": true
+  },
+  {
+    "title": "Track Asset Generator",
+    "description": "Modular Blender track asset with procedural mesh generation.",
+    "image": "images/track.png",
+    "tags": ["Blender", "Python"],
+    "link": "",
+    "repo": "https://github.com/stealth-dev361/track-asset",
+    "featured": false
+  },
+  {
+    "title": "VoxelForge Web Engine",
+    "description": "Browser-based lightweight scene inspector and shader playground built for rapid game prototyping.",
+    "image": "images/voxelforge.png",
+    "tags": ["WebGL", "TypeScript", "GLSL"],
+    "link": "",
+    "repo": "https://github.com/stealth-dev361",
+    "featured": false
+  }
+]
