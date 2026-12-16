@@ -1,24 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stealth Dev</title>
-  <style>
-    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-           background:#070a09; color:#e5e7eb; font-family:Inter,system-ui,sans-serif; }
-    main { text-align:center; max-width:600px; padding:2rem; }
-    h1 { font-size:2.5rem; margin:0 0 .5rem; color:#6ee7b7; }
-    p { color:#9ca3af; }
-    a { display:inline-block; margin-top:1.5rem; padding:.75rem 1.5rem; border-radius:999px;
-        background:#10b981; color:#04110c; text-decoration:none; font-weight:600; }
-  </style>
+  <title>Stealth Dev — Kassel Vendario</title>
+  <meta name="description" content="Independent developer & 3D creator building web platforms, game systems, and Blender 3D assets." />
+  <meta name="theme-color" content="#070a09" />
+
+  <!-- Preconnect & Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>Stealth Dev</h1>
-    <p>Independent developer and 3D creator. Building web tools and Blender projects.</p>
-    <a href="https://stealth-dev361.github.io/Dev-Knife/">Try DevKnife →</a>
+  <!-- Subtle Animated Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Stealth Dev Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Stealth Dev</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <div class="badge reveal">
+          <span class="badge-pulse" aria-hidden="true"></span>
+          <span>Kassel Vendario // Available for builds</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          <span id="typewriter-target" data-text="Stealth Dev">Stealth Dev</span><span class="cursor" aria-hidden="true">_</span>
+        </h1>
+
+        <p class="hero-subtitle reveal" style="--delay: 120ms">
+          Independent developer &amp; 3D creator
+        </p>
+
+        <p class="hero-lead reveal" style="--delay: 220ms">
+          Crafting fast client-side web tools, interactive game mechanics, and modular 3D environments with clean architecture.
+        </p>
+
+        <div class="hero-actions reveal" style="--delay: 320ms">
+          <a href="#projects" class="btn btn-primary">
+            <span>View projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://stealth-dev361.github.io/Dev-Knife/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Try DevKnife</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="section reveal" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 / ABOUT</span>
+          <h2 id="about-heading" class="section-title">Engineering across code &amp; 3D space</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio">
+            <p>
+              I'm <strong>Kassel Vendario</strong> (operating as <strong>Stealth Dev</strong>), an independent developer and 3D artist focused on building high-utility software and interactive digital experiences.
+            </p>
+            <p>
+              My work spans <strong>game development</strong>, modern <strong>web platforms</strong>, and procedural <strong>Blender 3D projects</strong>—combining strict technical performance with tactile, atmospheric aesthetics.
+            </p>
+          </div>
+
+          <ul class="disciplines" aria-label="Core Disciplines">
+            <li class="discipline-card">
+              <span class="mono-label">WEB PLATFORMS</span>
+              <p>Zero-bloat web apps, developer utilities, and responsive interfaces built with modern TypeScript &amp; web standards.</p>
+            </li>
+            <li class="discipline-card">
+              <span class="mono-label">GAME DEVELOPMENT</span>
+              <p>Gameplay loops, shaders, physics tooling, and real-time interactive prototypes engineered for responsiveness.</p>
+            </li>
+            <li class="discipline-card">
+              <span class="mono-label">BLENDER 3D &amp; TOOLS</span>
+              <p>Hard-surface modeling, procedural geometry setups, and Python automation scripts for clean asset pipelines.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects Section (Rendered dynamically from projects.json) -->
+    <section id="projects" class="section reveal" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 / SELECTED WORK</span>
+          <h2 id="projects-heading" class="section-title">Projects &amp; Experiments</h2>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <!-- Populated dynamically via script.js from projects.json -->
+          <noscript>
+            <p class="muted-text">Enable JavaScript to load projects dynamically, or visit <a href="https://github.com/stealth-dev361">GitHub</a>.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Contact Section -->
+    <section id="contact" class="section reveal" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card">
+          <span class="section-tag">03 / CONTACT</span>
+          <h2 id="contact-heading" class="section-title">Let’s build something sharp</h2>
+          <p class="contact-desc">
+            Open to collaborations on web tools, game systems, or custom 3D technical pipelines. Reach out directly or inspect my repositories.
+          </p>
+
+          <div class="contact-links">
+            <a href="https://github.com/stealth-dev361" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>github.com/stealth-dev361</span>
+            </a>
+
+            <a href="mailto:hello@stealthdev.example.com" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>hello@stealthdev.example.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Stealth Dev · Kassel Vendario</span>
+      <span class="mono-label">BUILT WITHOUT BLOAT</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
